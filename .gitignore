@@ -1,0 +1,47 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build and dist
+build/
+dist/
+*.egg-info/
+*.pyc
+__pycache__/
+.pytest_cache/
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Flask
+*.db
+instance/
+
+# Testing
+.coverage
+htmlcov/
+
+# Logs
+logs/
+*.log
