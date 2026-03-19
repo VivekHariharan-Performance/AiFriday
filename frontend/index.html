@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTrack - Nutrition & Health Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>NutriTrack</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#dashboard" class="menu-item active" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#daily-intake" class="menu-item" data-section="daily-intake">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Daily Intake</span>
+                </a>
+                <a href="#meal-planner" class="menu-item" data-section="meal-planner">
+                    <i class="fas fa-utensils"></i>
+                    <span>Meal Planner</span>
+                </a>
+                <a href="#progress" class="menu-item" data-section="progress">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Progress Tracking</span>
+                </a>
+                <a href="#water-intake" class="menu-item" data-section="water-intake">
+                    <i class="fas fa-water"></i>
+                    <span>Water Intake</span>
+                </a>
+                <a href="#settings" class="menu-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navbar -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <input type="text" class="search-bar" placeholder="Search meals, recipes...">
+                    <button class="search-btn" title="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <div class="navbar-right">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    
+                    <div class="user-profile">
+                        <div class="avatar">
+                            <img src="https://ui-avatars.com/api/?name=John+Doe&background=4CAF50&color=fff" alt="User Avatar">
+                        </div>
+                        <div class="user-info">
+                            <p class="user-name">John Doe</p>
+                            <p class="user-role">Health Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="dashboard-content">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section active">
+                    <div class="section-header">
+                        <h1>Dashboard</h1>
+                        <p class="date-display" id="dateDisplay"></p>
+                    </div>
+
+                    <!-- Summary Cards -->
+                    <div class="summary-cards">
+                        <div class="card summary-card">
+                            <div class="card-header">
+                                <h3>Calories Consumed</h3>
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric-value" id="caloriesConsumed">1,450</div>
+                                <div class="metric-unit">kcal</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 72%"></div>
+                                </div>
+                                <p class="metric-detail">of 2,000 kcal/day</p>
+                            </div>
+                        </div>
+
+                        <div class="card summary-card">
+                            <div class="card-header">
+                                <h3>Calories Remaining</h3>
+                                <i class="fas fa-apple-alt"></i>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric-value" id="caloriesRemaining">550</div>
+                                <div class="metric-unit">kcal</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill remaining" style="width: 28%"></div>
+                                </div>
+                                <p class="metric-detail">available today</p>
+                            </div>
+                        </div>
+
+                        <div class="card summary-card">
+                            <div class="card-header">
+                                <h3>Water Intake</h3>
+                                <i class="fas fa-droplet"></i>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric-value" id="waterIntake">6</div>
+                                <div class="metric-unit">of 8 glasses</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill water" style="width: 75%"></div>
+                                </div>
+                                <p class="metric-detail">~1.5L consumed</p>
+                            </div>
+                        </div>
+
+                        <div class="card summary-card">
+                            <div class="card-header">
+                                <h3>Steps</h3>
+                                <i class="fas fa-person-walking"></i>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric-value" id="stepsCount">7,342</div>
+                                <div class="metric-unit">steps</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill steps" style="width: 73%"></div>
+                                </div>
+                                <p class="metric-detail">of 10,000 step goal</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts-container">
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3>Daily Calorie Intake</h3>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="calorieChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3>Macronutrient Breakdown</h3>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="macroChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Meals Section -->
+                    <div class="section-title">
+                        <h2>Today's Meals</h2>
+                    </div>
+                    <div class="meals-container">
+                        <div class="card meal-card">
+                            <div class="meal-header">
+                                <h3>Breakfast</h3>
+                                <span class="meal-time">7:30 AM</span>
+                            </div>
+                            <div class="meal-items">
+                                <div class="meal-item">
+                                    <span>Oatmeal with Berries</span>
+                                    <span class="calories">350 kcal</span>
+                                </div>
+                                <div class="meal-item">
+                                    <span>Greek Yogurt</span>
+                                    <span class="calories">150 kcal</span>
+                                </div>
+                                <div class="meal-item">
+                                    <span>Green Tea</span>
+                                    <span class="calories">0 kcal</span>
+                                </div>
+                            </div>
+                            <div class="meal-total">
+                                Total: <strong>500 kcal</strong>
+                            </div>
+                        </div>
+
+                        <div class="card meal-card">
+                            <div class="meal-header">
+                                <h3>Lunch</h3>
+                                <span class="meal-time">12:30 PM</span>
+                            </div>
+                            <div class="meal-items">
+                                <div class="meal-item">
+                                    <span>Grilled Chicken Salad</span>
+                                    <span class="calories">520 kcal</span>
+                                </div>
+                                <div class="meal-item">
+                                    <span>Whole Wheat Bread</span>
+                                    <span class="calories">200 kcal</span>
+                                </div>
+                                <div class="meal-item">
+                                    <span>Water</span>
+                                    <span class="calories">0 kcal</span>
+                                </div>
+                            </div>
+                            <div class="meal-total">
+                                Total: <strong>720 kcal</strong>
+                            </div>
+                        </div>
+
+                        <div class="card meal-card">
+                            <div class="meal-header">
+                                <h3>Dinner</h3>
+                                <span class="meal-time">7:00 PM</span>
+                            </div>
+                            <div class="meal-items">
+                                <div class="meal-item">
+                                    <span>Salmon with Vegetables</span>
+                                    <span class="calories">450 kcal</span>
+                                </div>
+                                <div class="meal-item">
+                                    <span>Brown Rice</span>
+                                    <span class="calories">215 kcal</span>
+                                </div>
+                                <div class="meal-item">
+                                    <span>Olive Oil</span>
+                                    <span class="calories">120 kcal</span>
+                                </div>
+                            </div>
+                            <div class="meal-total">
+                                Total: <strong>785 kcal</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Section -->
+                    <div class="section-title">
+                        <h2>Weight Progress</h2>
+                    </div>
+                    <div class="card progress-card">
+                        <div class="progress-stats">
+                            <div class="stat">
+                                <p class="stat-label">Current Weight</p>
+                                <p class="stat-value">72.5 kg</p>
+                            </div>
+                            <div class="stat">
+                                <p class="stat-label">Goal Weight</p>
+                                <p class="stat-value">70 kg</p>
+                            </div>
+                            <div class="stat">
+                                <p class="stat-label">Progress</p>
+                                <p class="stat-value">2.5 kg</p>
+                            </div>
+                            <div class="stat">
+                                <p class="stat-label">Remaining</p>
+                                <p class="stat-value">2.5 kg</p>
+                            </div>
+                        </div>
+                        <div class="progress-chart-container">
+                            <canvas id="weightChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Daily Intake Section -->
+                <section id="daily-intake-section" class="content-section">
+                    <div class="section-header">
+                        <h1>Daily Intake</h1>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>Detailed Nutrition Breakdown</h3>
+                            <p>Daily intake analytics and detailed nutrition information coming soon...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Meal Planner Section -->
+                <section id="meal-planner-section" class="content-section">
+                    <div class="section-header">
+                        <h1>Meal Planner</h1>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>Plan Your Meals</h3>
+                            <p>Meal planning and recipe suggestions coming soon...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Progress Tracking Section -->
+                <section id="progress-section" class="content-section">
+                    <div class="section-header">
+                        <h1>Progress Tracking</h1>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>Your Progress Over Time</h3>
+                            <p>Detailed progress analytics and historical data coming soon...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Water Intake Section -->
+                <section id="water-intake-section" class="content-section">
+                    <div class="section-header">
+                        <h1>Water Intake Tracker</h1>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>Track Your Hydration</h3>
+                            <p>Water intake tracking and hydration reminders coming soon...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings-section" class="content-section">
+                    <div class="section-header">
+                        <h1>Settings</h1>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>Preferences & Settings</h3>
+                            <p>Customize your experience and manage settings...</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="scripts/dashboard.js"></script>
+</body>
+</html>
