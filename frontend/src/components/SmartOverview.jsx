@@ -112,9 +112,9 @@ export default function SmartOverview() {
   }, [moodDistribution, activityData]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
+    <div className="min-h-screen">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+      <header className="sticky top-0 z-50 glass-card border-b border-white/20 dark:border-white/5 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div>
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
@@ -184,7 +184,7 @@ export default function SmartOverview() {
           {/* Left Column - Campaign & Mental Health */}
           <div className="lg:col-span-2 space-y-8">
             {/* Top Campaign */}
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+            <div className="glass-card rounded-xl p-6">
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <span>🏆</span> Top Campaign
               </h3>
@@ -244,7 +244,7 @@ export default function SmartOverview() {
             </div>
 
             {/* Mental Health Snapshot */}
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+            <div className="glass-card rounded-xl p-6">
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <span>🧠</span> Mental Health Snapshot
               </h3>
@@ -319,7 +319,7 @@ export default function SmartOverview() {
           {/* Right Column - Leaderboard & Suggestions */}
           <div className="space-y-8">
             {/* Leaderboard Highlights */}
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+            <div className="glass-card rounded-xl p-6">
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <span>🥇</span> Top Performers
               </h3>
@@ -353,7 +353,7 @@ export default function SmartOverview() {
             </div>
 
             {/* AI Suggestions */}
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+            <div className="glass-card rounded-xl p-6">
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <span>💡</span> AI Suggestions
               </h3>
@@ -384,7 +384,7 @@ export default function SmartOverview() {
 // KPI Card Component
 function KPICard({ icon, label, value, subtitle, color }) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all group">
+    <div className="glass-card rounded-xl overflow-hidden hover:shadow-xl transition-all group">
       <div className={`bg-gradient-to-br ${color} h-1`}></div>
       <div className="p-6">
         <div className="flex items-start justify-between mb-4">

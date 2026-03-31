@@ -23,9 +23,9 @@ export default function WellnessOverview() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
+    <div className="min-h-screen">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+      <header className="sticky top-0 z-50 glass-card border-b border-white/20 dark:border-white/5 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between mb-4">
             <div>
@@ -94,7 +94,7 @@ export default function WellnessOverview() {
             {/* Quick Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Today's Health */}
-              <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm hover:shadow-lg transition-all">
+              <div className="glass-card rounded-xl p-6 hover:shadow-lg transition-all">
                 <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                   <span>💪</span> Today's Health
                 </h3>
@@ -130,7 +130,7 @@ export default function WellnessOverview() {
               </div>
 
               {/* Weekly Activity */}
-              <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm hover:shadow-lg transition-all">
+              <div className="glass-card rounded-xl p-6 hover:shadow-lg transition-all">
                 <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                   <span>📈</span> Weekly Activity
                 </h3>
@@ -154,7 +154,7 @@ export default function WellnessOverview() {
               </div>
 
               {/* Active Challenges */}
-              <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm hover:shadow-lg transition-all">
+              <div className="glass-card rounded-xl p-6 hover:shadow-lg transition-all">
                 <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                   <span>🎯</span> Active Challenges
                 </h3>

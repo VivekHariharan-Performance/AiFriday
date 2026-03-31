@@ -18,6 +18,169 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ===== NUTRITRACK IMAGE WALLPAPER ===== */
+
+.nutri-wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    url('../public/wallpaper-nutrition.jpg') center center / cover no-repeat fixed;
+}
+
+/* Semi-transparent overlay for UI readability */
+.nutri-wallpaper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* Soft green-tinted vignette for cohesive brand feel */
+.nutri-wallpaper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(16,185,129,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(56,189,248,0.06) 0%, transparent 60%),
+    linear-gradient(to bottom, rgba(255,255,255,0.1) 0%, transparent 30%, transparent 70%, rgba(255,255,255,0.15) 100%);
+}
+
+/* Hide the child blobs/mesh/leaves — image wallpaper doesn't need them */
+.nutri-blob,
+.nutri-wallpaper .nutri-mesh,
+.nutri-wallpaper .nutri-leaf {
+  display: none;
+}
+
+/* Dark mode: darken the overlay and desaturate slightly */
+.dark .nutri-wallpaper {
+  background:
+    url('../public/wallpaper-nutrition.jpg') center center / cover no-repeat fixed;
+}
+
+.dark .nutri-wallpaper::before {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(3px) brightness(0.7);
+  -webkit-backdrop-filter: blur(3px) brightness(0.7);
+}
+
+.dark .nutri-wallpaper::after {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(16,185,129,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(56,189,248,0.04) 0%, transparent 60%);
+}
+
+/* ===== GLASSMORPHISM SIDEBAR ===== */
+
+.nutri-sidebar {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-right: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.dark .nutri-sidebar {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Sidebar nav active item glow */
+.nutri-nav-active {
+  background: rgba(16, 185, 129, 0.12);
+  box-shadow: inset 3px 0 0 #10b981;
+}
+
+.dark .nutri-nav-active {
+  background: rgba(52, 211, 153, 0.1);
+  box-shadow: inset 3px 0 0 #34d399;
+}
+
+.nutri-nav-item {
+  transition: all 0.2s ease;
+  border-radius: 0.75rem;
+}
+
+.nutri-nav-item:hover {
+  background: rgba(16, 185, 129, 0.06);
+}
+
+.dark .nutri-nav-item:hover {
+  background: rgba(52, 211, 153, 0.06);
+}
+
+/* ===== GLASSMORPHISM MAIN CONTENT AREA ===== */
+
+.nutri-main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Glass card utility */
+.glass-card {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.dark .glass-card {
+  background: rgba(30, 41, 59, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* Premium content backdrop (applied to main content wrapper) */
+.nutri-content-backdrop {
+  background: rgba(249, 250, 251, 0.25);
+}
+
+.dark .nutri-content-backdrop {
+  background: rgba(17, 24, 39, 0.3);
+}
+
+/* ===== LOGO GLOW ===== */
+
+.nutri-logo-mark {
+  background: linear-gradient(135deg, #34d399, #10b981, #059669);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3), 0 0 40px rgba(16, 185, 129, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.nutri-logo-mark:hover {
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.45), 0 0 48px rgba(16, 185, 129, 0.15);
+}
+
+/* ===== THEME TOGGLE GLASS ===== */
+
+.nutri-theme-toggle {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.12);
+  transition: all 0.25s ease;
+}
+
+.nutri-theme-toggle:hover {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.dark .nutri-theme-toggle {
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.1);
+}
+
+.dark .nutri-theme-toggle:hover {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.18);
+}
+
 /* Custom animations */
 @layer utilities {
   @keyframes fadeInUp {
@@ -71,27 +234,27 @@ body {
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f3f4f6;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 4px;
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
-}
-
-[data-theme="dark"] ::-webkit-scrollbar-track {
-  background: #1f2937;
+  background: rgba(156, 163, 175, 0.5);
 }
 
 [data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: #4b5563;
+  background: rgba(75, 85, 99, 0.4);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(75, 85, 99, 0.6);
 }

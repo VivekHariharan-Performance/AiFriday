@@ -5,10 +5,12 @@ import Campaigns from './components/campaigns/Campaigns';
 import WellnessOverview from './components/wellness/WellnessOverview';
 import MentalHealthInsights from './components/wellness/MentalHealthInsights';
 import MentalHealthJournal from './components/wellness/MentalHealthJournal';
+import SmartFoodScan from './components/SmartFoodScan';
+import SmartRecipeBuilder from './components/SmartRecipeBuilder';
 
 function App() {
   const [darkMode, setDarkMode] = useState(false);
-  const [currentPage, setCurrentPage] = useState('overview'); // 'overview', 'dashboard', 'wellness', 'campaigns', 'leaderboard', 'mental-health'
+  const [currentPage, setCurrentPage] = useState('overview'); // 'overview', 'dashboard', 'wellness', 'campaigns', 'leaderboard', 'mental-health', 'smart-food-scan'
   const [mentalHealthTab, setMentalHealthTab] = useState('insights'); // 'insights' or 'journal'
 
   // Mock mood and sleep data for Mental Health features
@@ -57,104 +59,59 @@ function App() {
 
   return (
     <div className={`${darkMode ? 'dark' : ''}`}>
-      <div className="flex min-h-screen">
-        {/* Sidebar Navigation */}
-        <nav className="w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 fixed h-screen left-0 top-0 flex flex-col">
+      {/* Full-screen nutrition wallpaper background */}
+      <div className="nutri-wallpaper" />
+
+      <div className="flex min-h-screen relative z-10">
+        {/* Sidebar Navigation — Glassmorphism */}
+        <nav className="w-64 nutri-sidebar fixed h-screen left-0 top-0 flex flex-col">
           {/* Logo */}
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
+          <div className="p-6 border-b border-white/20 dark:border-white/5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 nutri-logo-mark rounded-xl flex items-center justify-center">
                 <span className="text-white font-bold text-lg">N</span>
               </div>
               <div>
                 <h1 className="text-lg font-bold text-gray-900 dark:text-white">NutriTrack</h1>
-                <p className="text-xs text-gray-600 dark:text-gray-400">Wellness Hub</p>
+                <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Wellness Hub</p>
               </div>
             </div>
           </div>
 
           {/* Navigation Links */}
-          <div className="flex-1 p-6">
-            <div className="space-y-2">
-              <button
-                onClick={() => setCurrentPage('overview')}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-medium ${
-                  currentPage === 'overview'
-                    ? 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-                }`}
-              >
-                <span className="text-xl">📊</span>
-                Smart Overview
-              </button>
-
-              <button
-                onClick={() => setCurrentPage('dashboard')}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-medium ${
-                  currentPage === 'dashboard'
-                    ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-                }`}
-              >
-                <span className="text-xl">🥗</span>
-                Dashboard
-              </button>
-
-              <button
-                onClick={() => setCurrentPage('wellness')}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-medium ${
-                  currentPage === 'wellness'
-                    ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-                }`}
-              >
-                <span className="text-xl">🌟</span>
-                Wellness
-              </button>
-
-              <button
-                onClick={() => setCurrentPage('campaigns')}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-medium ${
-                  currentPage === 'campaigns'
-                    ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-                }`}
-              >
-                <span className="text-xl">🏆</span>
-                Campaigns
-              </button>
-
-              <button
-                onClick={() => setCurrentPage('leaderboard')}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-medium ${
-                  currentPage === 'leaderboard'
-                    ? 'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-                }`}
-              >
-                <span className="text-xl">🏅</span>
-                Leaderboard
-              </button>
-
-              <button
-                onClick={() => setCurrentPage('mental-health')}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-medium ${
-                  currentPage === 'mental-health'
-                    ? 'bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-400'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-                }`}
-              >
-                <span className="text-xl">🧠</span>
-                Mental Health
-              </button>
+          <div className="flex-1 p-4 overflow-y-auto">
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 px-4 mb-3">Menu</p>
+            <div className="space-y-1">
+              {[
+                { id: 'overview', icon: '📊', label: 'Smart Overview' },
+                { id: 'dashboard', icon: '🥗', label: 'Dashboard' },
+                { id: 'wellness', icon: '🌟', label: 'Wellness' },
+                { id: 'campaigns', icon: '🏆', label: 'Campaigns' },
+                { id: 'mental-health', icon: '🧠', label: 'Mental Health' },
+                { id: 'smart-food-scan', icon: '📱', label: 'Smart Food Scan' },
+                { id: 'recipe-builder', icon: '🍳', label: 'Recipe Builder' },
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => setCurrentPage(item.id)}
+                  className={`w-full flex items-center gap-3 px-4 py-2.5 nutri-nav-item font-medium text-sm ${
+                    currentPage === item.id
+                      ? 'nutri-nav-active text-emerald-700 dark:text-emerald-400'
+                      : 'text-gray-600 dark:text-gray-400'
+                  }`}
+                >
+                  <span className="text-lg">{item.icon}</span>
+                  {item.label}
+                </button>
+              ))}
             </div>
           </div>
 
           {/* Footer - Theme Toggle */}
-          <div className="p-6 border-t border-gray-200 dark:border-gray-700">
+          <div className="p-4 border-t border-white/20 dark:border-white/5">
             <button
               onClick={toggleDarkMode}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-all text-gray-700 dark:text-gray-300 font-medium"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 nutri-theme-toggle rounded-xl text-gray-700 dark:text-gray-300 font-medium text-sm"
             >
               {darkMode ? '☀️ Light Mode' : '🌙 Dark Mode'}
             </button>
@@ -162,27 +119,19 @@ function App() {
         </nav>
 
         {/* Main Content */}
-        <main className="flex-1 ml-64">
+        <main className="flex-1 ml-64 nutri-main nutri-content-backdrop min-h-screen">
           {currentPage === 'overview' && <SmartOverview />}
           {currentPage === 'dashboard' && (
             <Dashboard onToggleDarkMode={toggleDarkMode} isDarkMode={darkMode} />
           )}
           {currentPage === 'wellness' && <WellnessOverview />}
           {currentPage === 'campaigns' && <Campaigns />}
-          {currentPage === 'leaderboard' && (
-            <div className="p-8 bg-gray-50 dark:bg-gray-900 min-h-screen">
-              <div className="max-w-6xl mx-auto">
-                <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">🏅 Leaderboard</h1>
-                <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
-                  <p className="text-gray-600 dark:text-gray-300">Leaderboard feature coming soon. View team rankings and compete with colleagues!</p>
-                </div>
-              </div>
-            </div>
-          )}
+          {currentPage === 'smart-food-scan' && <SmartFoodScan />}
+          {currentPage === 'recipe-builder' && <SmartRecipeBuilder />}
           {currentPage === 'mental-health' && (
-            <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
+            <div className="min-h-screen">
               {/* Header */}
-              <header className="sticky top-0 z-50 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+              <header className="sticky top-0 z-50 glass-card border-b border-white/20 dark:border-white/5 shadow-sm">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
                   <div className="flex items-center justify-between mb-4">
                     <div>

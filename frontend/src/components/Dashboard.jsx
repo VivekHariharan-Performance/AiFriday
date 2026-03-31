@@ -29,9 +29,9 @@ const Dashboard = ({ onToggleDarkMode, isDarkMode }) => {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
+    <div className="min-h-screen">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+      <header className="sticky top-0 z-50 glass-card border-b border-white/20 dark:border-white/5">
         <div className="max-w-full px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
@@ -128,7 +128,7 @@ const SummaryCard = ({ title, icon, value, unit, subtext, percentage, color = 'g
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1">
+    <div className="glass-card rounded-xl p-6 hover:shadow-lg transition-all hover:-translate-y-1">
       <div className="flex justify-between items-start mb-4">
         <h3 className="text-sm font-medium text-gray-600 dark:text-gray-400">{title}</h3>
         <span className="text-2xl">{icon}</span>
@@ -152,7 +152,7 @@ const SummaryCard = ({ title, icon, value, unit, subtext, percentage, color = 'g
 
 // Chart Card Component (placeholder)
 const ChartCard = ({ title }) => (
-  <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm min-h-80">
+  <div className="glass-card rounded-xl p-6 min-h-80">
     <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">{title}</h3>
     <div className="flex items-center justify-center h-64 bg-gradient-to-br from-gray-100 to-gray-50 dark:from-gray-700 dark:to-gray-800 rounded-lg">
       <div className="text-center">
@@ -165,7 +165,7 @@ const ChartCard = ({ title }) => (
 
 // Meal Card Component
 const MealCard = ({ meal }) => (
-  <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm hover:shadow-lg transition-all border-l-4 border-green-500">
+  <div className="glass-card rounded-xl p-4 hover:shadow-lg transition-all border-l-4 border-green-500">
     <div className="flex justify-between items-start mb-3">
       <h4 className="font-semibold text-gray-900 dark:text-white">{meal.name}</h4>
       <span className="text-xs text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded">{meal.time}</span>

@@ -35,4 +35,4 @@ if __name__ == '__main__':
     print(f"Serving frontend from: {frontend_build_dir}")
     print(f"Build directory exists: {os.path.exists(frontend_build_dir)}")
     print(f"Index.html exists: {os.path.exists(os.path.join(frontend_build_dir, 'index.html'))}")
-    app.run(debug=True, port=3000, host='127.0.0.1')
+    app.run(debug=True, port=5001, host='0.0.0.0')

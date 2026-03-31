@@ -65,9 +65,9 @@ const Campaigns = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
+    <div className="min-h-screen">
       {/* Header */}
-      <div className="sticky top-0 z-40 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 backdrop-blur-sm bg-opacity-90">
+      <div className="sticky top-0 z-40 glass-card border-b border-white/20 dark:border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between mb-4">
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
@@ -153,7 +153,7 @@ const Campaigns = () => {
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center py-16 bg-white dark:bg-gray-800 rounded-xl">
+              <div className="flex flex-col items-center justify-center py-16 glass-card rounded-xl">
                 <div className="text-5xl mb-4">🎯</div>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">No campaigns found</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-center">
@@ -172,7 +172,7 @@ const Campaigns = () => {
               <Leaderboard leaderboardData={leaderboardData} />
 
               {/* Quick Stats */}
-              <div className="mt-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+              <div className="mt-6 glass-card rounded-xl p-6">
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">📊 Your Stats</h3>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
