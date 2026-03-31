@@ -3,6 +3,7 @@
 venv/
 env/
 ENV/
+backend/venv/
 
 # Node modules
 node_modules/
